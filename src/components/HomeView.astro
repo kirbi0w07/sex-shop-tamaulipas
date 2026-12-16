@@ -1,0 +1,183 @@
+---
+import ButtonPrimary from "./ButtonPrimary.astro";
+import SubtitlePrimary from "./SubtitlePrimary.astro";
+import SubtitleSecondary from "./SubtitleSecondary.astro";
+import TextPrimary from "./TextPrimary.astro";
+import { Icon } from "astro-icon/components";
+
+const sucursal_countries = [
+    {
+        image: "/images/sucursal_matamoros.png",
+        title: "H. Matamoros",
+        sucursales: [
+            {
+                title: "Sucursal Villa Azteca",
+                address: `Mariano Matamoros #14 Col. Villa Azteca
+                Matamoros, Mexico, 8739`,
+                telephone: "868 845 6979",
+                whatsapp: "868 106 8745",
+            },
+            {
+                title: "Sucursal Centro",
+                address: `Calle 20 de Noviembre #14 Col. Centro
+                Matamoros, Mexico, 8739`,
+                telephone: "868 845 6979",
+                whatsapp: "868 106 8745",
+            },
+            {
+                title: "Sucursal Las Flores",
+                address: `Calle 20 de Noviembre #14 Col. Las Flores
+                Matamoros, Mexico, 8739`,
+                telephone: "868 845 6979",
+                whatsapp: "868 106 8745",
+            },
+        ],
+    },
+    {
+        image: "/images/sucursal_madero.png",
+        title: "Ciudad Madero",
+        sucursales: [
+            {
+                title: "Sucursal Centro",
+                address: `Calle 20 de Noviembre #14 Col. Centro
+                Ciudad Madero, Mexico, 8739`,
+                telephone: "868 845 6979",
+                whatsapp: "868 106 8745",
+            },
+            {
+                title: "Sucursal Las Flores",
+                address: `Calle 20 de Noviembre #14 Col. Las Flores
+                Ciudad Madero, Mexico, 8739`,
+                telephone: "868 845 6979",
+                whatsapp: "868 106 8745",
+            },
+            {
+                title: "Sucursal Villa Azteca",
+                address: `Calle 20 de Noviembre #14 Col. Villa Azteca
+                Ciudad Madero, Mexico, 8739`,
+                telephone: "868 845 6979",
+                whatsapp: "868 106 8745",
+            },
+        ],
+    },
+];
+
+const municipios_interes = [
+    {
+        title: "El Mante",
+        description: "Buscamos conectar con negocios locales",
+    },
+    {
+        title: "Reynosa",
+        description: "Buscamos conectar con negocios locales",
+    },
+    {
+        title: "Nuevo Laredo",
+        description: "Buscamos conectar con negocios locales",
+    },
+];
+---
+
+<main class="pb-12">
+    <!-- Hero Section -->
+    <section class="px-4 pt-12 pb-6 flex flex-col">
+        <h1 class="bg-linear-to-b from-purple-600 to-pink-600 bg-clip-text text-transparent drop-shadow-[0px_2px_2.8px_#949494] text-3xl font-semibold text-center">
+            SEX SHOP TAMAULIPAS
+        </h1>
+        <SubtitlePrimary text="Conoce nuestra presencia en Tamaulipas." />
+        <TextPrimary
+            text="Descubre nuestros puntos de contacto y conoce los municipios donde
+            tenemos presencia y aquellos en los que buscamos expandir nuestra
+            red."
+        />
+        <ButtonPrimary text="Explorar municipios" />
+    </section>
+    <!-- Sucursales Section -->
+    <section class="px-4">
+        <SubtitlePrimary text="Conoce nuestras sucursales" />
+        <div>
+            <img src="" />
+        </div>
+    </section>
+
+    <!-- grow together section -->
+    <section class="px-4 flex flex-col items-center">
+        <SubtitlePrimary text="Crezcamos juntos" />
+        <h3 class="font-medium text-xl text-center text-primary_purple">
+            Conoce nuestra presencia en Tamaulipas
+        </h3>
+        <TextPrimary text="Nos interesa conectar con propietarios de otros municipios para explorar oportunidades de colaboración comercial." />
+        <ButtonPrimary
+            text="Conectar por WhatsApp"
+            backgroundColor="bg-green"
+        />
+    </section>
+    <img src="/src/assets/images/wave.png" alt="" />
+
+    <!-- municipios interes -->
+    <section class="px-4 flex flex-col items-center">
+        <SubtitlePrimary text="Municipios de interés" />
+        <h3 class="font-medium text-xl text-center text-primary_purple">
+            Queremos conectar con más negocios en Tamaulipas.
+        </h3>
+        <TextPrimary text="Buscamos propietarios de sex shops interesados en establecer contacto y explorar oportunidades de colaboración y compras conjuntas." />
+
+        <!-- Lista de municipios -->
+        <div class="">
+            {municipios_interes.map((municipio) => (
+                <article class="bg-[#F5EAFF] my-4 p-4 rounded-2xl">
+                    <Icon
+                        name="mdi:location-on-outline"
+                        class="text-primary_purple text-4xl"
+                    />
+                    <h4 class="font-semibold text-xl">{municipio.title}</h4>
+                    <p class="text-gray-600">{municipio.description}</p>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <!-- marcas  -->
+
+    <section>
+        <SubtitlePrimary text="Marcas que nos respaldan" />
+        <SubtitleSecondary text="Las mejores marcas a tu  alcance" />
+        <TextPrimary text="Calidad, variedad y respaldo de marcas seleccionadas por su excelencia" />
+
+        <!-- imagenes de marcas grid -->
+        <div></div>
+
+        <ButtonPrimary text="Visita nuestra tienda" />
+    </section>
+    <footer class="bg-primary_purple text-white mt-10">
+        <!-- logo sexshop tamaulipas -->
+        <div class="flex items-center px-2 gap-x-4 py-4 border-b">
+            <img
+                class="w-14"
+                src="/src/assets/images/logo-sex shop tamaulipas (2026) 2.png"
+            />
+            <div>
+                <h3 class="font-semibold text-xl">SEX SHOP TAMAULIPAS</h3>
+                <p>Conoce nuestra presencia en Tamaulipas.</p>
+            </div>
+        </div>
+        <nav class="flex flex-col items-center py-4 border-b">
+            <h4>Navegación</h4>
+            <ul class="flex justify-around flex-wrap gap-2 text-sm pt-4">
+                <li>INICIO</li>
+                <li>SUCURSALES</li>
+                <li>MUNICIPIOS</li>
+                <li>MARCAS</li>
+                <li>CONTACTO</li>
+            </ul>
+        </nav>
+        <div class="flex flex-col items-center pt-4">
+            <h4>Contacto</h4>
+            <ul class="flex justify-around flex-wrap gap-2 text-sm pt-4">
+                <p>Facebook</p>
+                <p>WhatsApp</p>
+                <p>Tienda</p>
+            </ul>
+        </div>
+    </footer>
+</main>

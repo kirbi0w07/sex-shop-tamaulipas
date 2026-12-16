@@ -1,0 +1,19 @@
+---
+interface Props {
+    padding?: string;
+    backgroundColor?: string;
+    text: string;
+}
+
+const {
+    padding = "py-3 px-4",
+    backgroundColor = "bg-primary_purple",
+    text,
+} = Astro.props;
+---
+
+<button
+    class={`${backgroundColor} text-white text-xl font-bold ${padding} rounded cursor-pointer`}
+>
+    {text}
+</button>

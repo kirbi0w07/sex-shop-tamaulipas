@@ -1,0 +1,9 @@
+---
+interface Props {
+    text: string;
+}
+
+const { text } = Astro.props as Props;
+---
+
+<p class="text-lg text-center mt-2 mb-8 text-[#252525]">{text}</p>

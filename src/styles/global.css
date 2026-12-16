@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@theme {
+    /* Colores de marca */
+    --color-primary_purple: #5D3782;
+    --color-green: #25D366;
+    --color-accent: #c084fc;
+    --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+    body {
+        @apply font-inter;
+    }
+}
