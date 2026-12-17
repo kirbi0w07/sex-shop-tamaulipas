@@ -7,35 +7,35 @@ import { Icon } from "astro-icon/components";
 
 const sucursal_countries = [
     {
-        image: "/images/sucursal_matamoros.png",
+        image: "/src/assets/images/municipios/matamoros.jpeg",
         title: "H. Matamoros",
         sucursales: [
             {
                 title: "Sucursal Villa Azteca",
                 address: `Mariano Matamoros #14 Col. Villa Azteca
                 Matamoros, Mexico, 8739`,
-                telephone: "868 845 6979",
-                whatsapp: "868 106 8745",
+                telephone: "868 83568213",
+                whatsapp: "868 106 8723",
             },
             {
                 title: "Sucursal Centro",
                 address: `Calle 20 de Noviembre #14 Col. Centro
                 Matamoros, Mexico, 8739`,
-                telephone: "868 845 6979",
+                telephone: "868 84 3849",
                 whatsapp: "868 106 8745",
             },
             {
                 title: "Sucursal Las Flores",
                 address: `Calle 20 de Noviembre #14 Col. Las Flores
                 Matamoros, Mexico, 8739`,
-                telephone: "868 845 6979",
-                whatsapp: "868 106 8745",
+                telephone: "868 845 6912",
+                whatsapp: "868 106 8734",
             },
         ],
     },
     {
-        image: "/images/sucursal_madero.png",
-        title: "Ciudad Madero",
+        image: "/src/assets/images/municipios/victoria.jfif",
+        title: "Ciudad Victoria",
         sucursales: [
             {
                 title: "Sucursal Centro",
@@ -48,15 +48,15 @@ const sucursal_countries = [
                 title: "Sucursal Las Flores",
                 address: `Calle 20 de Noviembre #14 Col. Las Flores
                 Ciudad Madero, Mexico, 8739`,
-                telephone: "868 845 6979",
-                whatsapp: "868 106 8745",
+                telephone: "868 825 6957",
+                whatsapp: "868 102 8749",
             },
             {
                 title: "Sucursal Villa Azteca",
                 address: `Calle 20 de Noviembre #14 Col. Villa Azteca
                 Ciudad Madero, Mexico, 8739`,
-                telephone: "868 845 6979",
-                whatsapp: "868 106 8745",
+                telephone: "868 845 6978",
+                whatsapp: "868 106 8742",
             },
         ],
     },
@@ -78,17 +78,17 @@ const municipios_interes = [
 ];
 ---
 
-<main class="pb-12">
+<main class="">
     <!-- Hero Section -->
     <section class="px-4 pt-12 pb-6 flex flex-col">
         <h1 class="bg-linear-to-b from-purple-600 to-pink-600 bg-clip-text text-transparent drop-shadow-[0px_2px_2.8px_#949494] text-3xl font-semibold text-center">
             SEX SHOP TAMAULIPAS
         </h1>
-        <SubtitlePrimary text="Conoce nuestra presencia en Tamaulipas." />
+        <SubtitlePrimary text="Conoce nuestra presencia en Tamaulipas" />
         <TextPrimary
             text="Descubre nuestros puntos de contacto y conoce los municipios donde
             tenemos presencia y aquellos en los que buscamos expandir nuestra
-            red."
+            red"
         />
         <ButtonPrimary text="Explorar municipios" />
     </section>
@@ -96,7 +96,46 @@ const municipios_interes = [
     <section class="px-4">
         <SubtitlePrimary text="Conoce nuestras sucursales" />
         <div>
-            <img src="" />
+            {sucursal_countries.map((country) => (
+                <article class="bg-[#F5EAFF] my-4 rounded-2xl">
+                    <div class="relative">
+                        <img
+                            src={country.image}
+                            alt={country.title}
+                            class="w-full aspect-video object-cover rounded-t-lg"
+                        />
+                        <h3 class="absolute inset-0 flex items-center justify-center font-bold text-4xl text-white [text-shadow:1px_1px_2px_#333333,-1px_-1px_2px_#000] bg-black/30 rounded-lg max-[375px]:text-2xl">
+                            {country.title}
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2 justify-items-center mt-2 pb-2 px-2">
+                        {country.sucursales.map((sucursal) => (
+                            <div class="grid grid-cols-[auto_1fr] gap-y-2 w-full rounded-lg bg-white py-2">
+                                <Icon
+                                    name="mdi:location"
+                                    class="text-primary_purple text-4xl"
+                                />
+                                <div class="flex flex-col px-1">
+                                    <h4 class="font-bold text-primary_purple">
+                                        {sucursal.title}
+                                    </h4>
+                                    <p class="text-sm">{sucursal.address}</p>
+                                    <p class="text-sm">Tel: {sucursal.telephone}</p>
+                                </div>
+                                <ButtonPrimary
+                                    text={`WhatsApp: ${sucursal.whatsapp}`}
+                                    backgroundColor="bg-green" 
+                                    padding="px-4 py-1 mx-2 col-span-2 font-semibold"/>
+                                <ButtonPrimary
+                                    text="Ir a la tienda"
+                                    backgroundColor="bg-primary_purple" 
+                                    padding="px-4 py-1 mx-2 col-span-2 font-semibold"/>
+                            </div>
+                        ))}
+                    </div>
+                </article>
+            ))}
         </div>
     </section>
 
@@ -118,7 +157,7 @@ const municipios_interes = [
     <section class="px-4 flex flex-col items-center">
         <SubtitlePrimary text="Municipios de interés" />
         <h3 class="font-medium text-xl text-center text-primary_purple">
-            Queremos conectar con más negocios en Tamaulipas.
+            Queremos conectar con más negocios en Tamaulipas
         </h3>
         <TextPrimary text="Buscamos propietarios de sex shops interesados en establecer contacto y explorar oportunidades de colaboración y compras conjuntas." />
 
@@ -130,7 +169,7 @@ const municipios_interes = [
                         name="mdi:location-on-outline"
                         class="text-primary_purple text-4xl"
                     />
-                    <h4 class="font-semibold text-xl">{municipio.title}</h4>
+                    <h4 class="font-bold text-xl">{municipio.title}</h4>
                     <p class="text-gray-600">{municipio.description}</p>
                 </article>
             ))}
@@ -139,9 +178,9 @@ const municipios_interes = [
 
     <!-- marcas  -->
 
-    <section>
+    <section class="px-4 flex flex-col items-center">
         <SubtitlePrimary text="Marcas que nos respaldan" />
-        <SubtitleSecondary text="Las mejores marcas a tu  alcance" />
+        <SubtitleSecondary text="Las mejores marcas a tu  alcance" color="text-primary_purple" />
         <TextPrimary text="Calidad, variedad y respaldo de marcas seleccionadas por su excelencia" />
 
         <!-- imagenes de marcas grid -->
@@ -149,16 +188,13 @@ const municipios_interes = [
 
         <ButtonPrimary text="Visita nuestra tienda" />
     </section>
-    <footer class="bg-primary_purple text-white mt-10">
+    <footer class="bg-primary_purple text-white mt-10 pb-4">
         <!-- logo sexshop tamaulipas -->
         <div class="flex items-center px-2 gap-x-4 py-4 border-b">
-            <img
-                class="w-14"
-                src="/src/assets/images/logo-sex shop tamaulipas (2026) 2.png"
-            />
+            <img class="w-14" src="/src/assets/images/logo.png" />
             <div>
                 <h3 class="font-semibold text-xl">SEX SHOP TAMAULIPAS</h3>
-                <p>Conoce nuestra presencia en Tamaulipas.</p>
+                <small>Conoce nuestra presencia en Tamaulipas</small>
             </div>
         </div>
         <nav class="flex flex-col items-center py-4 border-b">
@@ -171,7 +207,7 @@ const municipios_interes = [
                 <li>CONTACTO</li>
             </ul>
         </nav>
-        <div class="flex flex-col items-center pt-4">
+        <div class="flex flex-col items-center p-4">
             <h4>Contacto</h4>
             <ul class="flex justify-around flex-wrap gap-2 text-sm pt-4">
                 <p>Facebook</p>
