@@ -78,22 +78,27 @@ const municipios_interes = [
 ];
 ---
 
-<main class="">
+<main class="w-full">
     <!-- Hero Section -->
-    <section class="px-4 pt-12 pb-6 flex flex-col">
-        <h1 class="bg-linear-to-b from-purple-600 to-pink-600 bg-clip-text text-transparent drop-shadow-[0px_2px_2.8px_#949494] text-3xl font-semibold text-center">
+    <section class="px-4 pt-12 pb-6 flex flex-col items-center">
+        <h1 class="bg-linear-to-b from-purple-600 to-pink-600 bg-clip-text text-transparent drop-shadow-[0px_2px_2.8px_#949494] text-3xl font-semibold text-center md:text-6xl">
             SEX SHOP TAMAULIPAS
         </h1>
-        <SubtitlePrimary text="Conoce nuestra presencia en Tamaulipas" />
+        <SubtitlePrimary
+            text="Conoce nuestra presencia en Tamaulipas"
+            margin="mt-8"
+            color="text-primary_purple"
+            style="md:text-4xl"
+        />
         <TextPrimary
             text="Descubre nuestros puntos de contacto y conoce los municipios donde
             tenemos presencia y aquellos en los que buscamos expandir nuestra
             red"
         />
-        <ButtonPrimary text="Explorar municipios" />
+        <ButtonPrimary text="Explorar municipios" style="md:px-16 md:py-4" />
     </section>
     <!-- Sucursales Section -->
-    <section class="px-4">
+    <section class="">
         <SubtitlePrimary text="Conoce nuestras sucursales" />
         <div>
             {sucursal_countries.map((country) => (
@@ -104,33 +109,43 @@ const municipios_interes = [
                             alt={country.title}
                             class="w-full aspect-video object-cover rounded-t-lg"
                         />
-                        <h3 class="absolute inset-0 flex items-center justify-center font-bold text-4xl text-white [text-shadow:1px_1px_2px_#333333,-1px_-1px_2px_#000] bg-black/30 rounded-lg max-[375px]:text-2xl">
+                        <h3 class="absolute inset-0 flex items-center justify-center font-bold text-4xl text-white [text-shadow:1px_1px_2px_#333333,-1px_-1px_2px_#000] bg-black/30 rounded-lg max-[375px]:text-2xl md:text-7xl">
                             {country.title}
                         </h3>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-2 justify-items-center mt-2 pb-2 px-2">
+                    <div
+                        class="grid grid-cols-1 gap-2 justify-items-center mt-2 pb-2 px-2 md:grid-cols-2 [&>*:last-child:nth-child(odd)]:md:col-span-2" //[&>*:last-child:nth-child(odd)]:md:w-1/2 </div>/ agregr para que este a la mitad enmedio
+                    >
                         {country.sucursales.map((sucursal) => (
-                            <div class="grid grid-cols-[auto_1fr] gap-y-2 w-full rounded-lg bg-white py-2">
+                            <div class="grid grid-cols-[auto_1fr] gap-y-2 w-full rounded-lg bg-white p-2">
                                 <Icon
                                     name="mdi:location"
-                                    class="text-primary_purple text-4xl"
+                                    class="text-primary_purple text-4xl md:text-6xl"
                                 />
                                 <div class="flex flex-col px-1">
-                                    <h4 class="font-bold text-primary_purple">
+                                    <h4 class="font-bold text-primary_purple md:text-xl">
                                         {sucursal.title}
                                     </h4>
-                                    <p class="text-sm">{sucursal.address}</p>
-                                    <p class="text-sm">Tel: {sucursal.telephone}</p>
+                                    <p class="text-sm md:text-base">
+                                        {sucursal.address}
+                                    </p>
+                                    <p class="text-sm md:text-base">
+                                        Tel: {sucursal.telephone}
+                                    </p>
                                 </div>
                                 <ButtonPrimary
-                                    text={`WhatsApp: ${sucursal.whatsapp}`}
-                                    backgroundColor="bg-green" 
-                                    padding="px-4 py-1 mx-2 col-span-2 font-semibold"/>
+                                    text={`WhatsApp`}
+                                    backgroundColor="bg-green"
+                                    icon="mdi:whatsapp"
+                                    padding="px-4 py-1 mx-2 col-span-2 font-semibold w-full max-w-lg justify-self-center"
+                                />
                                 <ButtonPrimary
                                     text="Ir a la tienda"
-                                    backgroundColor="bg-primary_purple" 
-                                    padding="px-4 py-1 mx-2 col-span-2 font-semibold"/>
+                                    backgroundColor="bg-primary_purple"
+                                    padding="px-4 py-1 mx-2 col-span-2 font-semibold w-full max-w-lg justify-self-center"
+                                    icon="mdi:shopping"
+                                />
                             </div>
                         ))}
                     </div>
@@ -142,9 +157,7 @@ const municipios_interes = [
     <!-- grow together section -->
     <section class="px-4 flex flex-col items-center">
         <SubtitlePrimary text="Crezcamos juntos" />
-        <h3 class="font-medium text-xl text-center text-primary_purple">
-            Conoce nuestra presencia en Tamaulipas
-        </h3>
+        <SubtitleSecondary text="Conoce nuestra presencia en tamaulipas" />
         <TextPrimary text="Nos interesa conectar con propietarios de otros municipios para explorar oportunidades de colaboración comercial." />
         <ButtonPrimary
             text="Conectar por WhatsApp"
@@ -156,9 +169,11 @@ const municipios_interes = [
     <!-- municipios interes -->
     <section class="px-4 flex flex-col items-center">
         <SubtitlePrimary text="Municipios de interés" />
-        <h3 class="font-medium text-xl text-center text-primary_purple">
-            Queremos conectar con más negocios en Tamaulipas
-        </h3>
+        <SubtitleSecondary
+            text="Queremos conectar con más negocios en Tamaulipas"
+            margin="my-2"
+            color="text-primary_purple"
+        />
         <TextPrimary text="Buscamos propietarios de sex shops interesados en establecer contacto y explorar oportunidades de colaboración y compras conjuntas." />
 
         <!-- Lista de municipios -->
@@ -180,15 +195,23 @@ const municipios_interes = [
 
     <section class="px-4 flex flex-col items-center">
         <SubtitlePrimary text="Marcas que nos respaldan" />
-        <SubtitleSecondary text="Las mejores marcas a tu  alcance" color="text-primary_purple" />
+        <SubtitleSecondary
+            text="Las mejores marcas a tu  alcance"
+            color="text-primary_purple"
+            margin="my-2"
+        />
         <TextPrimary text="Calidad, variedad y respaldo de marcas seleccionadas por su excelencia" />
 
         <!-- imagenes de marcas grid -->
         <div></div>
 
-        <ButtonPrimary text="Visita nuestra tienda" />
+        <ButtonPrimary
+            text="Visita nuestra tienda"
+            style="my-4"
+            icon="mdi:shopping"
+        />
     </section>
-    <footer class="bg-primary_purple text-white mt-10 pb-4">
+    <footer id="contacto" class="bg-primary_purple text-white mt-10 pb-4">
         <!-- logo sexshop tamaulipas -->
         <div class="flex items-center px-2 gap-x-4 py-4 border-b">
             <img class="w-14" src="/src/assets/images/logo.png" />
@@ -198,8 +221,8 @@ const municipios_interes = [
             </div>
         </div>
         <nav class="flex flex-col items-center py-4 border-b">
-            <h4>Navegación</h4>
-            <ul class="flex justify-around flex-wrap gap-2 text-sm pt-4">
+            <h4 class="font-bold text-lg">Navegación</h4>
+            <ul class="flex justify-around flex-wrap gap-2 text-md pt-4 px-2">
                 <li>INICIO</li>
                 <li>SUCURSALES</li>
                 <li>MUNICIPIOS</li>
@@ -208,11 +231,20 @@ const municipios_interes = [
             </ul>
         </nav>
         <div class="flex flex-col items-center p-4">
-            <h4>Contacto</h4>
-            <ul class="flex justify-around flex-wrap gap-2 text-sm pt-4">
-                <p>Facebook</p>
-                <p>WhatsApp</p>
-                <p>Tienda</p>
+            <h4 class="font-bold text-xl">Contacto</h4>
+            <ul class="flex justify-around flex-wrap gap-2 text-md px-2 pt-4">
+                <p>
+                    <Icon class="inline mr-2 text-xl" name="mdi:facebook" />
+                    Facebook
+                </p>
+                <p>
+                    <Icon class="inline mr-2 text-xl" name="mdi:whatsapp" />
+                    WhatsApp
+                </p>
+                <p>
+                    <Icon class="inline mr-2 text-xl" name="mdi:store" />
+                    Tienda
+                </p>
             </ul>
         </div>
     </footer>

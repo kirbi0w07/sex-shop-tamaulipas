@@ -1,0 +1,177 @@
+<template lang="">
+    <nav id="nav" :class="{ show: visible }"  class="fixed inset-x-0 top-0 w-full h-22 flex items-center justify-between px-4 py-2 border border-[#EEEEEE] bg-white z-50">
+    <img class="h-full" src="/src/assets/images/logo.png" alt="Logo" />
+    <Icon icon="mdi:menu" class="text-primary_purple text-4xl cursor-pointer" @click="toggleSidebar()" />
+    </nav>
+
+    <Transition name="sidebar">
+    <aside
+        v-if="showSidebar"
+        class="fixed top-0 left-0 h-screen w-[85%] bg-slate-50/95 z-50 lg:hidden"
+        @touchstart="startDrag"
+        @touchmove="onDrag"
+        @touchend="endDrag"
+    >
+
+        <ul class="flex flex-col gap-6 p-8 text-lg font-bold">
+          <div class="w-full">
+
+          </div>
+
+            <li>
+                <a href="#inicio" @click="toggleSidebar">
+                    INICIO
+                </a>
+            </li>
+
+            <li>
+                <a href="#menu" @click="toggleSidebar">
+                    SUCURSALES
+                </a>
+            </li>
+
+            <li>
+                <a href="#favoritos" @click="toggleSidebar">
+                    MUNICIPIOS
+                </a>
+            </li>
+
+            <li>
+                <a href="#ubicacion" @click="toggleSidebar">
+                    MARCAS
+                </a>
+            </li>
+
+            <li>
+                <a href="#contacto" @click="toggleSidebar">
+                    CONTACTO
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+</Transition>
+</template>
+<style scoped>
+#nav {
+
+    opacity: 0;
+    transform: translateY(-100%);
+    filter: blur(4px);
+
+    transition:
+        transform 0.4s ease,
+        opacity 0.4s ease,
+        filter 0.4s ease;
+}
+
+#nav.show {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+.sidebar-enter-active,
+.sidebar-leave-active {
+    transition:
+        transform .35s cubic-bezier(.22, 1, .36, 1),
+        opacity .35s ease;
+}
+
+.sidebar-enter-from,
+.sidebar-leave-to {
+    transform: translateX(-100%);
+    opacity: 0;
+}
+
+.sidebar-enter-to,
+.sidebar-leave-from {
+    transform: translateX(0);
+    opacity: 1;
+}
+</style>
+
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
+import { Icon } from '@iconify/vue'
+
+const visible = ref(false)
+
+const showSidebar = ref(false)
+
+let lastScroll = 0
+
+const toggleSidebar = () => {
+    showSidebar.value = !showSidebar.value
+}
+
+const handleScroll = () => {
+    const currentScroll = window.scrollY
+
+    // Ocultar al bajar
+    if (currentScroll > lastScroll && currentScroll > 100) {
+        visible.value = false
+    }
+
+    // Mostrar al subir
+    if (currentScroll < lastScroll) {
+        visible.value = true
+    }
+
+    lastScroll = currentScroll
+}
+
+
+const translateX = ref(0)
+const dragging = ref(false)
+
+let startX = 0
+
+function startDrag(e) {
+    dragging.value = true
+    startX = e.touches[0].clientX
+}
+
+function onDrag(e) {
+    if (!dragging.value) return
+
+    const currentX = e.touches[0].clientX
+    const diff = currentX - startX
+
+    // sólo permitir mover hacia la izquierda
+    if (diff < 0) {
+        translateX.value = diff
+    }
+}
+
+function endDrag() {
+    dragging.value = false
+
+    // si arrastró más de 120px cerrar
+    if (translateX.value < -120) {
+        showSidebar.value = false
+
+        setTimeout(() => {
+            translateX.value = 0
+        }, 300)
+    } else {
+        translateX.value = 0
+    }
+}
+
+/**
+ * 
+ * 
+ */
+onMounted(() => {
+    visible.value = true
+
+    window.addEventListener('scroll', handleScroll)
+})
+
+onUnmounted(() => {
+    window.removeEventListener('scroll', handleScroll)
+})
+
+</script>

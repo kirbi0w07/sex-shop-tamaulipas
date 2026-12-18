@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Navbar from "../components/Navbar.vue";
 ---
 
 <!doctype html>
@@ -19,6 +20,8 @@ import "../styles/global.css";
 		<title>Sex Shop Tamaulipas</title>
 	</head>
 	<body class="max-w-full max-h-full">
+		<Navbar client:load />
+		<div class="h-22"></div>
 		<slot />
 	</body>
 </html>

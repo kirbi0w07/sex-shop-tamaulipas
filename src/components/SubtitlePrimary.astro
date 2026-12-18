@@ -1,9 +1,16 @@
 ---
 interface Props {
     text: string;
+    margin?: string;
+    color?: string;
+    style?: string;
 }
 
-const { text } = Astro.props as Props;
+const { text, margin, color, style } = Astro.props as Props;
 ---
 
-<h2 class="text-2xl text-center font-medium my-8 text-[#171717]">{text}</h2>
+<h2
+    class={`text-2xl text-center font-semibold ${margin || "my-8"} ${color || "text-[#171717]"} ${style}`}
+>
+    {text}
+</h2>

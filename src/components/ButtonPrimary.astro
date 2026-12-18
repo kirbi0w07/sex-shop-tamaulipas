@@ -1,19 +1,31 @@
 ---
+import { Icon } from "astro-icon/components";
+
 interface Props {
     padding?: string;
     backgroundColor?: string;
     text: string;
+    style?: string;
+    icon?: string;
 }
 
 const {
     padding = "py-3 px-4",
     backgroundColor = "bg-primary_purple",
     text,
+    style,
+    icon,
 } = Astro.props;
 ---
 
 <button
-    class={`${backgroundColor} text-white text-xl font-bold ${padding} rounded cursor-pointer`}
+    class={`${backgroundColor} flex items-center justify-center text-white text-xl font-bold ${padding} rounded cursor-pointer md:text-3xl ${style}`}
 >
+    {icon && (
+        <Icon
+            name={icon}
+            class="text-white text-2xl mr-2 inline-block align-middl"
+        />
+    )}
     {text}
 </button>

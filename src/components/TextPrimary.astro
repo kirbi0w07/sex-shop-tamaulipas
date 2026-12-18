@@ -1,9 +1,12 @@
 ---
 interface Props {
     text: string;
+    margin?: string;
 }
 
-const { text } = Astro.props as Props;
+const { text, margin } = Astro.props as Props;
 ---
 
-<p class="text-lg text-center mt-2 mb-8 text-[#252525]">{text}</p>
+<p class={`text-lg text-center ${margin || "my-8"} text-[#252525] md:text-2xl`}>
+    {text}
+</p>
