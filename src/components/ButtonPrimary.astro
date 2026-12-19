@@ -7,25 +7,46 @@ interface Props {
     text: string;
     style?: string;
     icon?: string;
+    href?: string;
+    target?: string;
 }
 
 const {
     padding = "py-3 px-4",
     backgroundColor = "bg-primary_purple",
     text,
-    style,
+    style = "",
     icon,
+    href,
+    target,
 } = Astro.props;
+
+const classes = `${backgroundColor} flex items-center justify-center text-white text-xl font-bold ${padding} rounded cursor-pointer md:text-3xl lg:text-4xl xl:text-3xl ${style}`;
 ---
 
-<button
-    class={`${backgroundColor} flex items-center justify-center text-white text-xl font-bold ${padding} rounded cursor-pointer md:text-3xl ${style}`}
->
-    {icon && (
-        <Icon
-            name={icon}
-            class="text-white text-2xl mr-2 inline-block align-middl"
-        />
-    )}
-    {text}
-</button>
+{href ? (
+    <a
+        href={href}
+        target={target}
+        rel={target === "_blank" ? "noopener noreferrer" : undefined}
+        class={classes}
+    >
+        {icon && (
+            <Icon
+                name={icon}
+                class="text-white text-2xl md:text-3xl lg:text-4xl mr-2 inline-block align-middle"
+            />
+        )}
+        {text}
+    </a>
+) : (
+    <button class={classes}>
+        {icon && (
+            <Icon
+                name={icon}
+                class="text-white text-2xl md:text-3xl lg:text-4xl mr-2 inline-block align-middle"
+            />
+        )}
+        {text}
+    </button>
+)}

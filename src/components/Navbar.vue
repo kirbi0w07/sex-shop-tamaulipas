@@ -1,7 +1,14 @@
 <template lang="">
-    <nav id="nav" :class="{ show: visible }"  class="fixed inset-x-0 top-0 w-full h-22 flex items-center justify-between px-4 py-2 border border-[#EEEEEE] bg-white z-50">
+    <nav id="nav" :class="{ show: visible }"  class="fixed inset-x-0 top-0 w-full h-22 lg:h-28 xl:h-32 flex items-center justify-between px-4 py-2 border border-[#EEEEEE] bg-white z-50">
     <img class="h-full" src="/src/assets/images/logo.png" alt="Logo" />
-    <Icon icon="mdi:menu" class="text-primary_purple text-4xl cursor-pointer" @click="toggleSidebar()" />
+    <Icon icon="mdi:menu" class="text-primary_purple text-4xl cursor-pointer lg:hidden" @click="toggleSidebar()" />
+    <ul class="gap-x-6 lg:text-2xl font-bold text-[#242424] hidden lg:flex">
+    <li><a href="#inicio">INICIO</a></li>
+    <li><a href="#sucursales">SUCURSALES</a></li>
+    <li><a href="#municipios">MUNICIPIOS</a></li>
+    <li><a href="#marcas">MARCAS</a></li>
+    <li><a href="#contacto">CONTACTO</a></li>
+    </ul>
     </nav>
 
     <Transition name="sidebar">
@@ -25,19 +32,19 @@
             </li>
 
             <li>
-                <a href="#menu" @click="toggleSidebar">
+                <a href="#sucursales" @click="toggleSidebar">
                     SUCURSALES
                 </a>
             </li>
 
             <li>
-                <a href="#favoritos" @click="toggleSidebar">
+                <a href="#municipios" @click="toggleSidebar">
                     MUNICIPIOS
                 </a>
             </li>
 
             <li>
-                <a href="#ubicacion" @click="toggleSidebar">
+                <a href="#marcas" @click="toggleSidebar">
                     MARCAS
                 </a>
             </li>
@@ -102,25 +109,56 @@ const showSidebar = ref(false)
 
 let lastScroll = 0
 
+let navigatingToAnchor = false;
+
+
 const toggleSidebar = () => {
     showSidebar.value = !showSidebar.value
 }
 
 const handleScroll = () => {
-    const currentScroll = window.scrollY
+    const currentScroll = window.scrollY;
+
+    if (navigatingToAnchor) {
+        visible.value = false;
+        lastScroll = currentScroll;
+        return;
+    }
 
     // Ocultar al bajar
     if (currentScroll > lastScroll && currentScroll > 100) {
-        visible.value = false
+        visible.value = false;
     }
 
     // Mostrar al subir
     if (currentScroll < lastScroll) {
-        visible.value = true
+        visible.value = true;
     }
 
-    lastScroll = currentScroll
-}
+    lastScroll = currentScroll;
+};
+
+
+const handleAnchorClick = (event) => {
+    const target = event.target;
+    const link = target.closest('a[href^="#"]');
+
+    if (!link) return;
+
+    navigatingToAnchor = true;
+
+    visible.value = false;
+    showSidebar.value = false;
+
+    document.addEventListener(
+        'scrollend',
+        () => {
+            navigatingToAnchor = false;
+            lastScroll = window.scrollY;
+        },
+        { once: true }
+    );
+};
 
 
 const translateX = ref(0)
@@ -165,13 +203,15 @@ function endDrag() {
  * 
  */
 onMounted(() => {
-    visible.value = true
+    visible.value = true;
 
-    window.addEventListener('scroll', handleScroll)
-})
+    window.addEventListener('scroll', handleScroll);
+    document.addEventListener('click', handleAnchorClick);
+});
 
 onUnmounted(() => {
-    window.removeEventListener('scroll', handleScroll)
-})
+    window.removeEventListener('scroll', handleScroll);
+    document.removeEventListener('click', handleAnchorClick);
+});
 
 </script>

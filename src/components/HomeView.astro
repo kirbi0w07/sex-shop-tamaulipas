@@ -1,4 +1,5 @@
 ---
+import { success } from "astro:schema";
 import ButtonPrimary from "./ButtonPrimary.astro";
 import SubtitlePrimary from "./SubtitlePrimary.astro";
 import SubtitleSecondary from "./SubtitleSecondary.astro";
@@ -12,24 +13,23 @@ const sucursal_countries = [
         sucursales: [
             {
                 title: "Sucursal Villa Azteca",
-                address: `Mariano Matamoros #14 Col. Villa Azteca
-                Matamoros, Mexico, 8739`,
-                telephone: "868 83568213",
-                whatsapp: "868 106 8723",
-            },
-            {
-                title: "Sucursal Centro",
-                address: `Calle 20 de Noviembre #14 Col. Centro
-                Matamoros, Mexico, 8739`,
-                telephone: "868 84 3849",
+                address: `Mariano Matamoros #14 Col. Villa Azteca Matamoros, Mexico, 87396`,
+                telephone: "868 8456979",
                 whatsapp: "868 106 8745",
+                maps: "https://www.google.com/maps/place/Sex+Shop+Matamoros/@25.8446698,-97.5185098,15.7z/data=!4m6!3m5!1s0x866feb54595244ab:0xa59f36f3e05ffcb!8m2!3d25.8433849!4d-97.521012!16s%2Fg%2F11b5wk1k48?entry=tts&shorturl=1",
             },
             {
-                title: "Sucursal Las Flores",
-                address: `Calle 20 de Noviembre #14 Col. Las Flores
-                Matamoros, Mexico, 8739`,
-                telephone: "868 845 6912",
-                whatsapp: "868 106 8734",
+                title: "Sucursal Av.Del Niño",
+                address: `Av. del Niño (frente a Chedraui)Col. San Fernando, Matamoros, México, 87455`,
+                telephone: "868 128 7697",
+                whatsapp: "868 115 0157",
+                maps: "https://www.google.com/maps/place/SEXSHOP+MATAMOROS+AV.+DEL+NI%C3%91O+18%2B+Matamoros/@25.8345268,-97.4987908,17.36z/data=!4m6!3m5!1s0x866feb3835fd2de7:0x4407e0b5255572e!8m2!3d25.8352483!4d-97.4980441!16s%2Fg%2F11jb4ml0fd?entry=tts&shorturl=1",
+            },
+            {
+                title: "Sucursal Sendero",
+                address: `Carr. Sendero Nacional Km. 2 #18 entre Av. Constituyentes y Av. 12 de Marzo Matamoros, México, 87340.`,
+                whatsapp: "868 362 4597",
+                maps: "https://www.google.com/maps/place/SEXSHOP+Matamoros+Sendero/@25.8725462,-97.5420598,18z/data=!4m6!3m5!1s0x866f9379e84cb125:0x96e79e101ffc2b45!8m2!3d25.8725462!4d-97.5407814!16s%2Fg%2F11v0gmhs2m?entry=tts&shorturl=1",
             },
         ],
     },
@@ -43,20 +43,31 @@ const sucursal_countries = [
                 Ciudad Madero, Mexico, 8739`,
                 telephone: "868 845 6979",
                 whatsapp: "868 106 8745",
+                maps: "https://www.google.com/maps/place/Sex+Shop+Matamoros/@25.8446698,-97.5185098,15.7z/data=!4m6!3m5!1s0x866feb54595244ab:0xa59f36f3e05ffcb!8m2!3d25.8433849!4d-97.521012!16s%2Fg%2F11b5wk1k48?entry=tts&shorturl=1",
             },
             {
                 title: "Sucursal Las Flores",
                 address: `Calle 20 de Noviembre #14 Col. Las Flores
-                Ciudad Madero, Mexico, 8739`,
+                Ciudad Victoria, Mexico, 8739`,
                 telephone: "868 825 6957",
                 whatsapp: "868 102 8749",
+                maps: "https://www.google.com/maps/place/Sex+Shop+Matamoros/@25.8446698,-97.5185098,15.7z/data=!4m6!3m5!1s0x866feb54595244ab:0xa59f36f3e05ffcb!8m2!3d25.8433849!4d-97.521012!16s%2Fg%2F11b5wk1k48?entry=tts&shorturl=1",
             },
             {
                 title: "Sucursal Villa Azteca",
                 address: `Calle 20 de Noviembre #14 Col. Villa Azteca
-                Ciudad Madero, Mexico, 8739`,
+                Ciudad Victoria, Mexico, 8739`,
                 telephone: "868 845 6978",
                 whatsapp: "868 106 8742",
+                maps: "https://www.google.com/maps/place/Sex+Shop+Matamoros/@25.8446698,-97.5185098,15.7z/data=!4m6!3m5!1s0x866feb54595244ab:0xa59f36f3e05ffcb!8m2!3d25.8433849!4d-97.521012!16s%2Fg%2F11b5wk1k48?entry=tts&shorturl=1",
+            },
+            {
+                title: "Sucursal del norte",
+                address: `Calle 20 de Noviembre #14 Col. del norte
+                Ciudad Victoria, Mexico, 8739`,
+                telephone: "868 845 6968",
+                whatsapp: "868 106 8765",
+                maps: "https://www.google.com/maps/place/Sex+Shop+Matamoros/@25.8446698,-97.5185098,15.7z/data=!4m6!3m5!1s0x866feb54595244ab:0xa59f36f3e05ffcb!8m2!3d25.8433849!4d-97.521012!16s%2Fg%2F11b5wk1k48?entry=tts&shorturl=1",
             },
         ],
     },
@@ -76,99 +87,185 @@ const municipios_interes = [
         description: "Buscamos conectar con negocios locales",
     },
 ];
+
+const marcas = [
+    {
+        image: "/src/assets/images/marcas/lelo.png",
+        name: "LELO",
+    },
+    {
+        image: "/src/assets/images/marcas/satisfyer.png",
+        name: "SATISFYER",
+        class: "max-w-[110%] max-h-14 scale-150",
+    },
+    {
+        image: "/src/assets/images/marcas/We-Vibe.png",
+        name: "WE VIBE",
+    },
+    {
+        image: "/src/assets/images/marcas/Womanizer.png",
+        name: "WOMANIZER",
+    },
+    {
+        image: "/src/assets/images/marcas/lovense.png",
+        name: "LOVENSE",
+    },
+    {
+        image: "/src/assets/images/marcas/durex.png",
+        name: "DUREX",
+        class: "max-w-[110%] max-h-14 scale-150",
+    },
+    {
+        image: "/src/assets/images/marcas/tenga.avif",
+        name: "TENGA",
+        class: "max-w-[110%] max-h-14 scale-150",
+    },
+    {
+        image: "/src/assets/images/marcas/funfactory.png",
+        name: "FUN FACTORY",
+        class: "max-w-[110%] max-h-14 scale-150",
+    },
+    {
+        image: "/src/assets/images/marcas/pjur.png",
+        name: "PJUR",
+        class: "max-w-[110%] max-h-14 scale-150",
+    },
+];
 ---
 
-<main class="w-full">
+<main class="w-full bg-white">
     <!-- Hero Section -->
-    <section class="px-4 pt-12 pb-6 flex flex-col items-center">
-        <h1 class="bg-linear-to-b from-purple-600 to-pink-600 bg-clip-text text-transparent drop-shadow-[0px_2px_2.8px_#949494] text-3xl font-semibold text-center md:text-6xl">
+    <section class="px-4 lg:px-8 lg:gap-y-4 pt-12 pb-6 flex flex-col items-center">
+        <h1 class="bg-linear-to-b from-purple-600 to-pink-600 bg-clip-text text-transparent drop-shadow-[0px_2px_2.8px_#949494] text-3xl font-semibold text-center md:text-6xl lg:text-7xl xl:text-6xl">
             SEX SHOP TAMAULIPAS
         </h1>
         <SubtitlePrimary
             text="Conoce nuestra presencia en Tamaulipas"
             margin="mt-8"
             color="text-primary_purple"
-            style="md:text-4xl"
         />
         <TextPrimary
             text="Descubre nuestros puntos de contacto y conoce los municipios donde
             tenemos presencia y aquellos en los que buscamos expandir nuestra
             red"
         />
-        <ButtonPrimary text="Explorar municipios" style="md:px-16 md:py-4" />
+        <ButtonPrimary
+            text="Explorar municipios"
+            style="md:px-16 md:py-4"
+            href="#municipios"
+        />
     </section>
     <!-- Sucursales Section -->
-    <section class="">
+    <section id="sucursales" class="">
         <SubtitlePrimary text="Conoce nuestras sucursales" />
-        <div>
-            {sucursal_countries.map((country) => (
-                <article class="bg-[#F5EAFF] my-4 rounded-2xl">
-                    <div class="relative">
-                        <img
-                            src={country.image}
-                            alt={country.title}
-                            class="w-full aspect-video object-cover rounded-t-lg"
-                        />
-                        <h3 class="absolute inset-0 flex items-center justify-center font-bold text-4xl text-white [text-shadow:1px_1px_2px_#333333,-1px_-1px_2px_#000] bg-black/30 rounded-lg max-[375px]:text-2xl md:text-7xl">
-                            {country.title}
-                        </h3>
-                    </div>
+        {sucursal_countries.map((country) => (
+            <article class="bg-[#F5EAFF] my-4 rounded-2xl">
+                <div class="relative">
+                    <img
+                        src={country.image}
+                        alt={country.title}
+                        class="w-full aspect-video object-cover rounded-t-lg md:max-h-80"
+                    />
+                    <h3 class="absolute inset-0 flex items-center justify-center font-bold text-4xl text-white [text-shadow:1px_1px_2px_#333333,-1px_-1px_2px_#000] bg-black/30 rounded-lg max-[375px]:text-2xl md:text-7xl">
+                        {country.title}
+                    </h3>
+                </div>
 
-                    <div
-                        class="grid grid-cols-1 gap-2 justify-items-center mt-2 pb-2 px-2 md:grid-cols-2 [&>*:last-child:nth-child(odd)]:md:col-span-2" //[&>*:last-child:nth-child(odd)]:md:w-1/2 </div>/ agregr para que este a la mitad enmedio
-                    >
-                        {country.sucursales.map((sucursal) => (
-                            <div class="grid grid-cols-[auto_1fr] gap-y-2 w-full rounded-lg bg-white p-2">
-                                <Icon
-                                    name="mdi:location"
-                                    class="text-primary_purple text-4xl md:text-6xl"
-                                />
-                                <div class="flex flex-col px-1">
-                                    <h4 class="font-bold text-primary_purple md:text-xl">
-                                        {sucursal.title}
-                                    </h4>
-                                    <p class="text-sm md:text-base">
-                                        {sucursal.address}
-                                    </p>
-                                    <p class="text-sm md:text-base">
+                <div
+                    class="grid grid-cols-1 gap-2 lg:gap-4 justify-items-center my-2 pb-4 md:pt-2 lg:pt py-4 px-2 md:grid-cols-2 [&>*:last-child:nth-child(odd)]:md:col-span-2 lg:[&>*:last-child:nth-child(odd)]:lg:w-3/4" //[&>*:last-child:nth-child(odd)]:md:w-1/2 agregr para que este a la mitad enmedio
+                >
+                    {country.sucursales.map((sucursal) => (
+                        <div class="grid grid-cols-[auto_minmax(0,1fr)] gap-y-2 w-full rounded-lg bg-white p-2">
+                            <Icon
+                                name="mdi:location"
+                                class="text-primary_purple text-4xl md:text-6xl"
+                            />
+                            <div class="flex flex-col px-1">
+                                <h4 class="font-bold text-primary_purple md:text-xl lg:text-2xl xl:text-xl">
+                                    {sucursal.title}
+                                </h4>
+                                <p class="text-sm md:text-base lg:text-xl xl:text-base">
+                                    {sucursal.address}
+                                </p>
+                                {sucursal.telephone && (
+                                    <p class="text-sm md:text-base lg:text-xl xl:text-base">
                                         Tel: {sucursal.telephone}
                                     </p>
-                                </div>
+                                )}
+                            </div>
+                            <div class="col-span-2 flex flex-col items-center gap-2 px-2">
                                 <ButtonPrimary
-                                    text={`WhatsApp`}
+                                    text="WhatsApp"
                                     backgroundColor="bg-green"
                                     icon="mdi:whatsapp"
-                                    padding="px-4 py-1 mx-2 col-span-2 font-semibold w-full max-w-lg justify-self-center"
+                                    padding="w-full max-w-sm px-4 py-1 font-semibold"
+                                    href={`https://wa.me/52${sucursal.whatsapp.replace(/\D/g, "")}`}
+                                    target="_blank"
                                 />
                                 <ButtonPrimary
                                     text="Ir a la tienda"
                                     backgroundColor="bg-primary_purple"
-                                    padding="px-4 py-1 mx-2 col-span-2 font-semibold w-full max-w-lg justify-self-center"
                                     icon="mdi:shopping"
+                                    padding="w-full max-w-sm px-4 py-1 font-semibold"
+                                    href="https://sexshopmatamoros.com/"
+                                    target="_blank"
                                 />
+                                <a
+                                    href={sucursal.maps}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="col-span-2 flex items-center justify-center gap-2
+           text-sm font-semibold text-primary_purple
+           py-2 hover:underline transition"
+                                >
+                                    <Icon
+                                        name="mdi:map-marker-outline"
+                                        class="text-lg"
+                                    />
+                                    Ver ubicación en Google Maps
+                                    <Icon
+                                        name="mdi:open-in-new"
+                                        class="text-sm"
+                                    />
+                                </a>
                             </div>
-                        ))}
-                    </div>
-                </article>
-            ))}
-        </div>
+                        </div>
+                    ))}
+                </div>
+            </article>
+        ))}
     </section>
 
     <!-- grow together section -->
     <section class="px-4 flex flex-col items-center">
-        <SubtitlePrimary text="Crezcamos juntos" />
-        <SubtitleSecondary text="Conoce nuestra presencia en tamaulipas" />
-        <TextPrimary text="Nos interesa conectar con propietarios de otros municipios para explorar oportunidades de colaboración comercial." />
+        <SubtitlePrimary text="Crezcamos juntos" margin="mt-8  md:mb-8" />
+        <SubtitleSecondary
+            text="Conoce nuestra presencia en tamaulipas"
+            margin="mt-4 md:mb-4"
+        />
+        <TextPrimary
+            text="Nos interesa conectar con propietarios de otros municipios para explorar oportunidades de colaboración comercial."
+            margin="mt-6 mb-10 md:mb-12"
+        />
         <ButtonPrimary
             text="Conectar por WhatsApp"
             backgroundColor="bg-green"
+            href="https://wa.me/528683845232"
+            target="_blank"
         />
     </section>
-    <img src="/src/assets/images/wave.png" alt="" />
+    <img
+        class="block w-full h-32 object-fill md:h-48 lg:h-60 xl:h-72"
+        src="/src/assets/images/wave.png"
+        alt=""
+    />
 
     <!-- municipios interes -->
-    <section class="px-4 flex flex-col items-center">
-        <SubtitlePrimary text="Municipios de interés" />
+    <section id="municipios" class="px-4 flex flex-col items-center md:gap-y-4">
+        <SubtitlePrimary
+            text="Municipios de interés"
+            margin="mt-12 mb-4 md:mt-20 mb-8"
+        />
         <SubtitleSecondary
             text="Queremos conectar con más negocios en Tamaulipas"
             margin="my-2"
@@ -177,15 +274,19 @@ const municipios_interes = [
         <TextPrimary text="Buscamos propietarios de sex shops interesados en establecer contacto y explorar oportunidades de colaboración y compras conjuntas." />
 
         <!-- Lista de municipios -->
-        <div class="">
+        <div class="grid grid-cols-1 justify-items-center md:mt-4 gap-y-4 md:gap-4 md:grid-cols-[1fr_1fr] [&>*:last-child:nth-child(odd)]:md:col-span-2 [&>*:last-child:nth-child(odd)]:md:w-1/2">
             {municipios_interes.map((municipio) => (
-                <article class="bg-[#F5EAFF] my-4 p-4 rounded-2xl">
+                <article class="bg-[#F5EAFF] p-4 rounded-2xl">
                     <Icon
                         name="mdi:location-on-outline"
-                        class="text-primary_purple text-4xl"
+                        class="text-primary_purple text-4xl md:text-5xl lg:text-6xl"
                     />
-                    <h4 class="font-bold text-xl">{municipio.title}</h4>
-                    <p class="text-gray-600">{municipio.description}</p>
+                    <h4 class="font-bold text-xl md:text-2xl lg:text-3xl text-[#242424]">
+                        {municipio.title}
+                    </h4>
+                    <p class="text-gray-600 md:text-lg lg:text-2xl">
+                        {municipio.description}
+                    </p>
                 </article>
             ))}
         </div>
@@ -193,56 +294,107 @@ const municipios_interes = [
 
     <!-- marcas  -->
 
-    <section class="px-4 flex flex-col items-center">
+    <section id="marcas" class="px-4 mt-8 md:mt-12 flex flex-col items-center">
         <SubtitlePrimary text="Marcas que nos respaldan" />
         <SubtitleSecondary
             text="Las mejores marcas a tu  alcance"
             color="text-primary_purple"
-            margin="my-2"
+            margin="md:my-2"
         />
         <TextPrimary text="Calidad, variedad y respaldo de marcas seleccionadas por su excelencia" />
 
         <!-- imagenes de marcas grid -->
-        <div></div>
+        <div
+            class="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-5 w-full mt-6 items-center
+            [&>*:last-child:nth-child(odd)]:col-span-2
+            [&>*:last-child:nth-child(odd)]:w-1/2
+            [&>*:last-child:nth-child(odd)]:justify-self-center
+            md:[&>*:last-child:nth-child(odd)]:col-span-1
+            md:[&>*:last-child:nth-child(odd)]:w-full"
+        >
+            {marcas.map((marca) => (
+                <div class="h-16 flex items-center justify-center">
+                    <img
+                        src={marca.image}
+                        alt={marca.name}
+                        class:list={[
+                            "max-w-[90%] max-h-12 w-auto h-auto object-contain",
+                            marca.class,
+                        ]}
+                        loading="lazy"
+                    />
+                </div>
+            ))}
+        </div>
 
         <ButtonPrimary
             text="Visita nuestra tienda"
-            style="my-4"
+            style="mb-4 mt-12"
             icon="mdi:shopping"
+            href="https://sexshopmatamoros.com/"
+            target="_blank"
         />
     </section>
     <footer id="contacto" class="bg-primary_purple text-white mt-10 pb-4">
         <!-- logo sexshop tamaulipas -->
         <div class="flex items-center px-2 gap-x-4 py-4 border-b">
-            <img class="w-14" src="/src/assets/images/logo.png" />
+            <img
+                class="w-14 md:w-28 lg:w-32"
+                src="/src/assets/images/logo.png"
+            />
             <div>
-                <h3 class="font-semibold text-xl">SEX SHOP TAMAULIPAS</h3>
-                <small>Conoce nuestra presencia en Tamaulipas</small>
+                <h3 class="font-semibold text-xl md:text-3xl lg:text-4xl">
+                    SEX SHOP TAMAULIPAS
+                </h3>
+                <small class="md:text-xl lg:text-2xl">
+                    Conoce nuestra presencia en Tamaulipas
+                </small>
             </div>
         </div>
         <nav class="flex flex-col items-center py-4 border-b">
-            <h4 class="font-bold text-lg">Navegación</h4>
-            <ul class="flex justify-around flex-wrap gap-2 text-md pt-4 px-2">
-                <li>INICIO</li>
-                <li>SUCURSALES</li>
-                <li>MUNICIPIOS</li>
-                <li>MARCAS</li>
-                <li>CONTACTO</li>
+            <h4 class="font-bold text-lg md:text-2xl lg:text-3xl">
+                Navegación
+            </h4>
+            <ul class="flex justify-around flex-wrap gap-2 md:gap-4 pt-4 px-2 text-base md:text-xl lg:text-2xl">
+                <li>
+                    <a href="#inicio">INICIO</a>
+                </li>
+                <li>
+                    <a href="#sucursales">SUCURSALES</a>
+                </li>
+                <li>
+                    <a href="#municipios">MUNICIPIOS</a>
+                </li>
+                <li>
+                    <a href="#marcas">MARCAS</a>
+                </li>
+                <li>
+                    <a href="#contacto">CONTACTO</a>
+                </li>
             </ul>
         </nav>
         <div class="flex flex-col items-center p-4">
-            <h4 class="font-bold text-xl">Contacto</h4>
-            <ul class="flex justify-around flex-wrap gap-2 text-md px-2 pt-4">
+            <h4 class="font-bold text-lg md:text-2xl lg:text-3xl">Contacto</h4>
+            <ul class="flex justify-around flex-wrap gap-2 text-base md:text-2xl lg:text-3xl px-2 pt-4">
                 <p>
-                    <Icon class="inline mr-2 text-xl" name="mdi:facebook" />
+                    <Icon
+                        class="inline mr-2 text-xl md:text-3xl lg:text-4xl"
+                        name="mdi:facebook"
+                    />
                     Facebook
                 </p>
                 <p>
-                    <Icon class="inline mr-2 text-xl" name="mdi:whatsapp" />
+                    <Icon
+                        class="inline mr-2 text-xl md:text-3xl lg:text-4xl"
+                        name="mdi:whatsapp"
+                    />
                     WhatsApp
                 </p>
                 <p>
-                    <Icon class="inline mr-2 text-xl" name="mdi:store" />
+                    <Icon
+                        class="inline mr-2 text-xl md:text-3xl lg:text-4xl"
+                        name="mdi:store"
+                    />
                     Tienda
                 </p>
             </ul>

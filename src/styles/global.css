@@ -13,3 +13,8 @@
         @apply font-inter;
     }
 }
+
+html {
+    scroll-behavior: smooth;
+
+}
