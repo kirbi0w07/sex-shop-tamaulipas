@@ -1,8 +1,8 @@
 <template lang="">
-    <nav id="nav" :class="{ show: visible }"  class="fixed inset-x-0 top-0 w-full h-22 lg:h-28 xl:h-32 flex items-center justify-between px-4 py-2 border border-[#EEEEEE] bg-white z-50">
+    <nav id="nav" :class="{ show: visible }"  class="fixed inset-x-0 top-0 w-full h-22 lg:h-28 flex items-center justify-between px-4 py-1 border border-[#EEEEEE] bg-white z-50">
     <img class="h-full" src="/src/assets/images/logo.png" alt="Logo" />
     <Icon icon="mdi:menu" class="text-primary_purple text-4xl cursor-pointer lg:hidden" @click="toggleSidebar()" />
-    <ul class="gap-x-6 lg:text-2xl font-bold text-[#242424] hidden lg:flex">
+    <ul class="gap-x-6 lg:text-lg font-bold text-[#242424] hidden lg:flex">
     <li><a href="#inicio">INICIO</a></li>
     <li><a href="#sucursales">SUCURSALES</a></li>
     <li><a href="#municipios">MUNICIPIOS</a></li>

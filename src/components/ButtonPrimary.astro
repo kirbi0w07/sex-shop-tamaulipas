@@ -21,7 +21,7 @@ const {
     target,
 } = Astro.props;
 
-const classes = `${backgroundColor} flex items-center justify-center text-white text-xl font-bold ${padding} rounded cursor-pointer md:text-3xl lg:text-4xl xl:text-3xl ${style}`;
+const classes = `${backgroundColor} flex items-center justify-center text-white text-xl font-bold ${padding} rounded cursor-pointer md:text-3xl ${style}`;
 ---
 
 {href ? (
@@ -34,7 +34,7 @@ const classes = `${backgroundColor} flex items-center justify-center text-white 
         {icon && (
             <Icon
                 name={icon}
-                class="text-white text-2xl md:text-3xl lg:text-4xl mr-2 inline-block align-middle"
+                class="text-white text-2xl md:text-3xl mr-2 inline-block align-middle"
             />
         )}
         {text}
@@ -44,7 +44,7 @@ const classes = `${backgroundColor} flex items-center justify-center text-white 
         {icon && (
             <Icon
                 name={icon}
-                class="text-white text-2xl md:text-3xl lg:text-4xl mr-2 inline-block align-middle"
+                class="text-white text-2xl md:text-3xl mr-2 inline-block align-middle"
             />
         )}
         {text}
