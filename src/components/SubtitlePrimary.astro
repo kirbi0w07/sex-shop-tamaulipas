@@ -10,7 +10,7 @@ const { text, margin, color, style } = Astro.props as Props;
 ---
 
 <h2
-    class={`text-2xl text-center font-semibold ${margin || "my-8"} ${color || "text-[#171717]"} md:text-4xl ${style}`}
+    class={`text-title text-balance leading-tight text-center font-semibold ${margin || "my-8"} ${color || "text-[#171717]"} ${style}`}
 >
     {text}
 </h2>

@@ -136,7 +136,7 @@ const marcas = [
 <main class="w-full bg-white">
     <!-- Hero Section -->
     <section class="px-4 lg:px-8 lg:gap-y-4 pt-12 pb-6 flex flex-col items-center">
-        <h1 class="bg-linear-to-b from-purple-600 to-pink-600 bg-clip-text text-transparent drop-shadow-[0px_2px_2.8px_#949494] text-3xl font-semibold text-center md:text-6xl lg:text-6xl">
+        <h1 class="bg-linear-to-b from-purple-600 to-pink-600 bg-clip-text text-transparent drop-shadow-[0px_2px_2.8px_#949494] font-semibold text-center text-display text-balance leading-tight">
             SEX SHOP TAMAULIPAS
         </h1>
         <SubtitlePrimary
@@ -151,7 +151,7 @@ const marcas = [
         />
         <ButtonPrimary
             text="Explorar municipios"
-            style="md:px-16 md:py-4"
+            style="md:px-16 md:py-4 md:text-xl"
             href="#municipios"
         />
     </section>
@@ -166,7 +166,7 @@ const marcas = [
                         alt={country.title}
                         class="w-full aspect-video object-cover rounded-t-lg md:max-h-80"
                     />
-                    <h3 class="absolute inset-0 flex items-center justify-center font-bold text-4xl text-white [text-shadow:1px_1px_2px_#333333,-1px_-1px_2px_#000] bg-black/30 rounded-lg max-[375px]:text-2xl md:text-6xl">
+                    <h3 class="absolute inset-0 flex items-center justify-center font-bold text-4xl text-white [text-shadow:1px_1px_2px_#333333,-1px_-1px_2px_#000] bg-black/30 rounded-lg max-[375px]:text-2xl md:text-5xl">
                         {country.title}
                     </h3>
                 </div>
@@ -252,6 +252,8 @@ const marcas = [
             backgroundColor="bg-green"
             href="https://wa.me/528683845232"
             target="_blank"
+            style="md:px-16 md:py-4 md:text-xl"
+
         />
     </section>
     <img
@@ -264,7 +266,7 @@ const marcas = [
     <section id="municipios" class="px-4 flex flex-col items-center md:gap-y-4">
         <SubtitlePrimary
             text="Municipios de interés"
-            margin="mt-12 mb-4 md:mt-20 mb-8"
+            margin="mt-12 mb-4 md:mt-20 md:mb-8"
         />
         <SubtitleSecondary
             text="Queremos conectar con más negocios en Tamaulipas"
@@ -279,12 +281,12 @@ const marcas = [
                 <article class="bg-[#F5EAFF] p-4 rounded-2xl">
                     <Icon
                         name="mdi:location-on-outline"
-                        class="text-primary_purple text-4xl md:text-5xl lg:text-6xl"
+                        class="text-primary_purple text-4xl md:text-5xl"
                     />
-                    <h4 class="font-bold text-xl md:text-2xl lg:text-3xl text-[#242424]">
+                    <h4 class="font-bold text-xl md:text-2xl text-[#242424]">
                         {municipio.title}
                     </h4>
-                    <p class="text-gray-600 md:text-lg lg:text-2xl">
+                    <p class="text-gray-600 text-base md:text-lg lg:text-xl">
                         {municipio.description}
                     </p>
                 </article>
@@ -329,7 +331,7 @@ const marcas = [
 
         <ButtonPrimary
             text="Visita nuestra tienda"
-            style="mb-4 mt-12"
+            style="mb-4 mt-12 md:px-16 md:py-4 md:text-xl"
             icon="mdi:shopping"
             href="https://sexshopmatamoros.com/"
             target="_blank"
@@ -339,23 +341,23 @@ const marcas = [
         <!-- logo sexshop tamaulipas -->
         <div class="flex items-center px-2 gap-x-4 py-4 border-b">
             <img
-                class="w-14 md:w-28 lg:w-32"
+                class="w-14 md:w-28"
                 src="/src/assets/images/logo.png"
             />
             <div>
-                <h3 class="font-semibold text-xl md:text-3xl lg:text-4xl">
+                <h3 class="font-semibold text-xl md:text-3xl">
                     SEX SHOP TAMAULIPAS
                 </h3>
-                <small class="md:text-xl lg:text-2xl">
+                <small class="md:text-xl">
                     Conoce nuestra presencia en Tamaulipas
                 </small>
             </div>
         </div>
         <nav class="flex flex-col items-center py-4 border-b">
-            <h4 class="font-bold text-lg md:text-2xl lg:text-3xl">
+            <h4 class="font-bold text-lg md:text-2xl">
                 Navegación
             </h4>
-            <ul class="flex justify-around flex-wrap gap-2 md:gap-4 pt-4 px-2 text-base md:text-xl lg:text-2xl">
+            <ul class="flex justify-around flex-wrap gap-2 md:gap-4 pt-4 px-2 text-base md:text-xl">
                 <li>
                     <a href="#inicio">INICIO</a>
                 </li>
@@ -374,25 +376,25 @@ const marcas = [
             </ul>
         </nav>
         <div class="flex flex-col items-center p-4">
-            <h4 class="font-bold text-lg md:text-2xl lg:text-3xl">Contacto</h4>
-            <ul class="flex justify-around flex-wrap gap-2 text-base md:text-2xl lg:text-3xl px-2 pt-4">
+            <h4 class="font-bold text-lg md:text-2xl">Contacto</h4>
+            <ul class="flex justify-around flex-wrap gap-2 text-base md:text-2xl px-2 pt-4">
                 <p>
                     <Icon
-                        class="inline mr-2 text-xl md:text-3xl lg:text-4xl"
+                        class="inline mr-2 text-xl md:text-3xl"
                         name="mdi:facebook"
                     />
                     Facebook
                 </p>
                 <p>
                     <Icon
-                        class="inline mr-2 text-xl md:text-3xl lg:text-4xl"
+                        class="inline mr-2 text-xl md:text-3xl"
                         name="mdi:whatsapp"
                     />
                     WhatsApp
                 </p>
                 <p>
                     <Icon
-                        class="inline mr-2 text-xl md:text-3xl lg:text-4xl"
+                        class="inline mr-2 text-xl md:text-3xl"
                         name="mdi:store"
                     />
                     Tienda

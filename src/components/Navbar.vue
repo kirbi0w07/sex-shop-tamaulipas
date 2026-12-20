@@ -21,9 +21,9 @@
     >
 
         <ul class="flex flex-col gap-6 p-8 text-lg font-bold">
-          <div class="w-full">
+            <div class="w-full">
 
-          </div>
+            </div>
 
             <li>
                 <a href="#inicio" @click="toggleSidebar">
@@ -198,10 +198,6 @@ function endDrag() {
     }
 }
 
-/**
- * 
- * 
- */
 onMounted(() => {
     visible.value = true;
 

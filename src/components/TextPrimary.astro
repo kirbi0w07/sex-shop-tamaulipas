@@ -8,7 +8,7 @@ const { text, margin } = Astro.props as Props;
 ---
 
 <p
-    class={`text-lg text-center ${margin || "my-8"} text-[#252525] md:text-2xl lg:text-3xl xl:text-2xl`}
+    class={`text-body-lg max-w-prose mx-auto text-pretty leading-relaxed text-center ${margin || "my-8"} text-[#252525]`}
 >
     {text}
 </p>
