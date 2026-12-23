@@ -3,15 +3,21 @@
 @theme {
     /* Colores de marca */
     --color-primary_purple: #5D3782;
+    --color-secondary_purple: #462963;
     --color-green: #25D366;
+    --color-secondary_green: #1dba57;
     --color-accent: #c084fc;
     --font-inter: "Inter", sans-serif;
 
     /* clamp */
-    --text-display: clamp(1.875rem, 1.2rem + 3.2vw, 3.75rem);  /* h1: 30px → 60px */
-    --text-title:   clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);    /* h2: 24px → 36px */
-    --text-subtitle: clamp(1.25rem, 1rem + 1.1vw, 1.875rem);   /* h2 secundario: 20px → 30px */
-    --text-body-lg: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);     /* párrafo: 18px → 24px */
+    --text-display: clamp(1.875rem, 1.2rem + 3.2vw, 3.75rem);
+    /* h1: 30px → 60px */
+    --text-title: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+    /* h2: 24px → 36px */
+    --text-subtitle: clamp(1.25rem, 1rem + 1.1vw, 1.875rem);
+    /* h2 secundario: 20px → 30px */
+    --text-body-lg: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    /* párrafo: 18px → 24px */
 }
 
 @layer base {

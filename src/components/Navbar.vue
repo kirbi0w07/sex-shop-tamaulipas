@@ -1,17 +1,24 @@
 <template lang="">
     <nav id="nav" :class="{ show: visible }"  class="fixed inset-x-0 top-0 w-full h-22 lg:h-28 flex items-center justify-between px-4 py-1 border border-[#EEEEEE] bg-white z-50">
-    <img class="h-full" src="/src/assets/images/logo.png" alt="Logo" />
+        <a href="#inicio" class="h-full flex items-center">
+            <img
+                class="h-full w-auto object-contain"
+                src="/src/assets/images/logo.png"
+                alt="Logo"
+            />
+        </a>
     <Icon icon="mdi:menu" class="text-primary_purple text-4xl cursor-pointer lg:hidden" @click="toggleSidebar()" />
     <ul class="gap-x-6 lg:text-lg font-bold text-[#242424] hidden lg:flex">
-    <li><a href="#inicio">INICIO</a></li>
-    <li><a href="#sucursales">SUCURSALES</a></li>
-    <li><a href="#municipios">MUNICIPIOS</a></li>
-    <li><a href="#marcas">MARCAS</a></li>
-    <li><a href="#contacto">CONTACTO</a></li>
+    <li class="hover:underline hover:underline-offset-2 hover:text-primary_purple"><a href="#inicio">INICIO</a></li>
+    <li class="hover:underline hover:underline-offset-2 hover:text-primary_purple"><a href="#sucursales">SUCURSALES</a></li>
+    <li class="hover:underline hover:underline-offset-2 hover:text-primary_purple"><a href="#municipios">MUNICIPIOS</a></li>
+    <li class="hover:underline hover:underline-offset-2 hover:text-primary_purple"><a href="#marcas">MARCAS</a></li>
+    <li class="hover:underline hover:underline-offset-2 hover:text-primary_purple"><a href="#contacto">CONTACTO</a></li>
     </ul>
     </nav>
 
     <Transition name="sidebar">
+        <!-- sidebar -->
     <aside
         v-if="showSidebar"
         class="fixed top-0 left-0 h-screen w-[85%] bg-slate-50/95 z-50 lg:hidden"
@@ -25,31 +32,31 @@
 
             </div>
 
-            <li>
+            <li class="hover:text-primary_purple">
                 <a href="#inicio" @click="toggleSidebar">
                     INICIO
                 </a>
             </li>
 
-            <li>
+            <li class="hover:text-primary_purple">
                 <a href="#sucursales" @click="toggleSidebar">
                     SUCURSALES
                 </a>
             </li>
 
-            <li>
+            <li class="hover:text-primary_purple">
                 <a href="#municipios" @click="toggleSidebar">
                     MUNICIPIOS
                 </a>
             </li>
 
-            <li>
+            <li class="hover:text-primary_purple">
                 <a href="#marcas" @click="toggleSidebar">
                     MARCAS
                 </a>
             </li>
 
-            <li>
+            <li class="hover:text-primary_purple">
                 <a href="#contacto" @click="toggleSidebar">
                     CONTACTO
                 </a>
@@ -145,6 +152,14 @@ const handleAnchorClick = (event) => {
 
     if (!link) return;
 
+    const destination = link.getAttribute('href');
+
+    if (destination === '#inicio') {
+        visible.value = true;
+        showSidebar.value = false;
+        return;
+    }
+
     navigatingToAnchor = true;
 
     visible.value = false;
@@ -159,7 +174,6 @@ const handleAnchorClick = (event) => {
         { once: true }
     );
 };
-
 
 const translateX = ref(0)
 const dragging = ref(false)
