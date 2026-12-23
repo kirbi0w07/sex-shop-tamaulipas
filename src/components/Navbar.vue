@@ -3,7 +3,7 @@
         <a href="#inicio" class="h-full flex items-center">
             <img
                 class="h-full w-auto object-contain"
-                src="/src/assets/images/logo.png"
+                src="/images/logo.png"
                 alt="Logo"
             />
         </a>
