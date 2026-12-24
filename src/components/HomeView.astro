@@ -13,9 +13,10 @@ const sucursal_countries = [
         sucursales: [
             {
                 title: "Sucursal Villa Azteca",
-                address: `Mariano Matamoros #14 Col. Villa Azteca, Matamoros, Mxico, C.P. 87396`,
+                address: `Mariano Matamoros #14 Col. Villa Azteca, Matamoros, México, C.P. 87396`,
                 telephone: "868 845 6979",
                 whatsapp: "868 106 8745",
+                facebook: "https://www.facebook.com/share/1EjHNnHVum/",
                 maps: "https://www.google.com/maps/place/Sex+Shop+Matamoros/@25.8446698,-97.5185098,15.7z/data=!4m6!3m5!1s0x866feb54595244ab:0xa59f36f3e05ffcb!8m2!3d25.8433849!4d-97.521012!16s%2Fg%2F11b5wk1k48?entry=tts&shorturl=1",
             },
             {
@@ -23,12 +24,14 @@ const sucursal_countries = [
                 address: `Av. del Niño (frente a Chedraui) Col. San Fernando, Matamoros, México, C.P. 87455`,
                 telephone: "868 128 7697",
                 whatsapp: "868 115 0157",
+                facebook: "https://www.facebook.com/share/1KD3EMbbzH/",
                 maps: "https://www.google.com/maps/place/SEXSHOP+MATAMOROS+AV.+DEL+NI%C3%91O+18%2B+Matamoros/@25.8345268,-97.4987908,17.36z/data=!4m6!3m5!1s0x866feb3835fd2de7:0x4407e0b5255572e!8m2!3d25.8352483!4d-97.4980441!16s%2Fg%2F11jb4ml0fd?entry=tts&shorturl=1",
             },
             {
                 title: "Sucursal Sendero",
                 address: `Carr. Sendero Nacional Km. 2 #18 entre Av. Constituyentes y Av. 12 de Marzo, Matamoros, México, C.P. 87340.`,
                 whatsapp: "868 362 4597",
+                facebook: "https://www.facebook.com/share/1AGp31PyiS/",
                 maps: "https://www.google.com/maps/place/SEXSHOP+Matamoros+Sendero/@25.8725462,-97.5420598,18z/data=!4m6!3m5!1s0x866f9379e84cb125:0x96e79e101ffc2b45!8m2!3d25.8725462!4d-97.5407814!16s%2Fg%2F11v0gmhs2m?entry=tts&shorturl=1",
             },
         ],
@@ -39,7 +42,7 @@ const sucursal_countries = [
         sucursales: [
             {
                 title: "Sucursal Cubos LS",
-                address: `Calle Matamoros, entre 8 y 9, Zona Centro, Ciudad. Victoria, Tamaulipas C.P. 87000.`,
+                address: `Calle Matamoros, entre 8 y 9, Zona Centro, Ciudad Victoria, Tamaulipas C.P. 87000.`,
                 telephone: "834 311 7165",
                 whatsapp: "834 311 7165",
                 maps: "https://maps.app.goo.gl/QmzcXnEEMWpoG1tn7",
@@ -199,14 +202,26 @@ const marcas = [
                                 )}
                             </div>
                             <div class="col-span-2 flex flex-col items-center gap-2 px-2">
-                                <ButtonPrimary
+                                <div class="flex w-full gap-x-2">
+                                    <ButtonPrimary
                                     text="WhatsApp"
                                     backgroundColor="bg-green"
                                     icon="mdi:whatsapp"
                                     padding="w-full max-w-sm px-4 py-1 font-semibold hover:bg-secondary_green"
                                     href={`https://wa.me/52${sucursal.whatsapp.replace(/\D/g, "")}`}
                                     target="_blank"
-                                />
+                                    />
+                                    {sucursal.facebook && (
+                                        <ButtonPrimary
+                                    text="Facebook"
+                                    backgroundColor="bg-blue"
+                                    icon="mdi:facebook"
+                                    padding="w-full max-w-sm px-4 py-1 font-semibold hover:bg-secondary_blue"
+                                    href={sucursal.facebook}
+                                    target="_blank"
+                                    />
+                                    )}
+                                </div>
 
                                 <ButtonPrimary
                                     text="Ir a la tienda"
@@ -397,7 +412,7 @@ const marcas = [
                     Matamoros
                 </a>
                 <a
-                    href="https://www.facebook.com/share/1FGAR44Sq8/"
+                    href="https://www.facebook.com/share/1EjHNnHVum/"
                     target="_blank"
                     class="hover:underline hover:underline-offset-2"
                 >
