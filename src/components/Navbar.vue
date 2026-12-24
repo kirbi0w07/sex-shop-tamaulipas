@@ -8,63 +8,80 @@
             />
         </a>
     <Icon icon="mdi:menu" class="text-primary_purple text-4xl cursor-pointer lg:hidden" @click="toggleSidebar()" />
-    <ul class="gap-x-6 lg:text-lg font-bold text-[#242424] hidden lg:flex">
+    <ul class="gap-x-6 lg:text-lg font-bold text-[#242424] hidden lg:flex items-center justify-center">
     <li class="hover:underline hover:underline-offset-2 hover:text-primary_purple"><a href="#inicio">INICIO</a></li>
     <li class="hover:underline hover:underline-offset-2 hover:text-primary_purple"><a href="#sucursales">SUCURSALES</a></li>
     <li class="hover:underline hover:underline-offset-2 hover:text-primary_purple"><a href="#municipios">MUNICIPIOS</a></li>
     <li class="hover:underline hover:underline-offset-2 hover:text-primary_purple"><a href="#marcas">MARCAS</a></li>
     <li class="hover:underline hover:underline-offset-2 hover:text-primary_purple"><a href="#contacto">CONTACTO</a></li>
+    <li class="py-1 px-2 flex items-center justify-center gap-x-2 bg-primary_purple hover:bg-secondary_purple_purple text-white cursor-pointer">
+        <a href="https://sexshopmatamoros.com/" target="_blank">
+            TIENDA
+        </a>
+        <Icon icon="mdi:shopping" class="text-white text-xl"/>
+    </li>
     </ul>
     </nav>
 
     <Transition name="sidebar">
-        <!-- sidebar -->
-    <aside
+        <div
         v-if="showSidebar"
-        class="fixed top-0 left-0 h-screen w-[85%] bg-slate-50/95 z-50 lg:hidden"
-        @touchstart="startDrag"
-        @touchmove="onDrag"
-        @touchend="endDrag"
-    >
+        class="fixed inset-0 z-50 lg:hidden"
+        @click.self="toggleSidebar"
+        >
+        <!-- sidebar -->
+        <aside
+            v-if="showSidebar"
+            class="fixed top-0 left-0 h-screen w-[85%] max-w-sm bg-slate-50/95 z-50 lg:hidden"
+            @touchstart="startDrag"
+            @touchmove="onDrag"
+            @touchend="endDrag"
+        >
 
-        <ul class="flex flex-col gap-6 p-8 text-lg font-bold">
-            <div class="w-full">
+            <ul class="flex flex-col gap-6 p-8 text-lg font-bold border-b border-[#EEEEEE]">
 
-            </div>
+                <li class="hover:text-primary_purple">
+                    <a href="#inicio" @click="toggleSidebar">
+                        INICIO
+                    </a>
+                </li>
 
-            <li class="hover:text-primary_purple">
-                <a href="#inicio" @click="toggleSidebar">
-                    INICIO
+                <li class="hover:text-primary_purple">
+                    <a href="#sucursales" @click="toggleSidebar">
+                        SUCURSALES
+                    </a>
+                </li>
+
+                <li class="hover:text-primary_purple">
+                    <a href="#municipios" @click="toggleSidebar">
+                        MUNICIPIOS
+                    </a>
+                </li>
+
+                <li class="hover:text-primary_purple">
+                    <a href="#marcas" @click="toggleSidebar">
+                        MARCAS
+                    </a>
+                </li>
+
+                <li class="hover:text-primary_purple">
+                    <a href="#contacto" @click="toggleSidebar">
+                        CONTACTO
+                    </a>
+                </li>
+                
+                
+                
+            </ul>
+            <li class="w-5/6 max-w-xs mx-auto py-1 mt-8 flex items-center justify-center gap-x-2 bg-primary_purple hover:bg-secondary_purple_purple text-white cursor-pointer">
+                <a href="https://sexshopmatamoros.com/" target="_blank">
+                    TIENDA
                 </a>
+                <Icon icon="mdi:shopping" class="text-white text-xl"/>
             </li>
 
-            <li class="hover:text-primary_purple">
-                <a href="#sucursales" @click="toggleSidebar">
-                    SUCURSALES
-                </a>
-            </li>
-
-            <li class="hover:text-primary_purple">
-                <a href="#municipios" @click="toggleSidebar">
-                    MUNICIPIOS
-                </a>
-            </li>
-
-            <li class="hover:text-primary_purple">
-                <a href="#marcas" @click="toggleSidebar">
-                    MARCAS
-                </a>
-            </li>
-
-            <li class="hover:text-primary_purple">
-                <a href="#contacto" @click="toggleSidebar">
-                    CONTACTO
-                </a>
-            </li>
-
-        </ul>
-
-    </aside>
+        </aside>
+    </div>
 </Transition>
 </template>
 <style scoped>

@@ -147,12 +147,16 @@ const marcas = [
 
 <main class="w-full bg-white">
     <!-- Hero Section -->
-    <section class="px-4 lg:px-8 lg:gap-y-4 pt-12 pb-6 flex flex-col items-center">
+    <section class="px-4 lg:px-8 lg:gap-y-4 pb-6 flex flex-col items-center">
+        <img
+                    class="w-36 md:w-46 lg:w-56"
+                    src="/images/logo.png"
+                />
         <h1 class="bg-linear-to-b from-purple-600 to-pink-600 bg-clip-text text-transparent drop-shadow-[0px_2px_2.8px_#949494] font-semibold text-center text-display text-balance leading-tight">
             SEX SHOP TAMAULIPAS
         </h1>
         <SubtitlePrimary
-            text="Conoce nuestra presencia en Tamaulipas"
+            text="Conoce nuestra presencia en México"
             margin="mt-8"
             color="text-primary_purple"
         />
@@ -196,9 +200,10 @@ const marcas = [
                                     {sucursal.address}
                                 </p>
                                 {sucursal.telephone && (
-                                    <p class="text-sm md:text-base">
+                                    <a href={`tel:${sucursal.telephone.replace(/\D/g, "")}`} class="font-medium text-sm md:text-base underline underline-offset-2
+                                    decoration-1 transition-colors text-primary_purple hover:text-secondary_purple">
                                         Tel.: {sucursal.telephone}
-                                    </p>
+                                    </a>
                                 )}
                             </div>
                             <div class="col-span-2 flex flex-col items-center gap-2 px-2">
